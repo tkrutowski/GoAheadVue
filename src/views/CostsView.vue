@@ -1108,7 +1108,7 @@
         :sortable="true"
       >
         <template #body="{ data }">
-          {{ UtilsService.formatCurrency(FinanceService.getCostTotalGross(data)) }}
+          {{ UtilsService.formatCurrency(FinanceService.getCostTotalGrossSaved(data)) }}
         </template>
         <template #filter="{ filterModel }">
           <InputNumber v-model="filterModel.value" mode="currency" currency="PLN" locale="pl-PL" />
@@ -1202,7 +1202,7 @@
               </template>
               <template #body="slotPropsItem">
                 <p class="text-center">
-                  {{ UtilsService.formatCurrency(FinanceService.getCostItemVat(slotPropsItem.data)) }}
+                  {{ UtilsService.formatCurrency(slotPropsItem.data.amountVat) }}
                 </p>
               </template>
             </Column>
@@ -1212,7 +1212,7 @@
               </template>
               <template #body="slotPropsItem">
                 <p class="text-center">
-                  {{ UtilsService.formatCurrency(FinanceService.getCostItemGross(slotPropsItem.data)) }}
+                  {{ UtilsService.formatCurrency(slotPropsItem.data.amountGross) }}
                 </p>
               </template>
             </Column>

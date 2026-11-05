@@ -56,6 +56,12 @@ export const FinanceService = {
     item.amountGross = net + vat;
   },
 
+  /** Suma brutto z kwot zapisanych w bazie (zgodnych z fakturą), bez przeliczania ze wzoru. */
+  getCostTotalGrossSaved(cost: Cost): number {
+    if (!cost || !cost.costItems) return 0;
+    return cost.costItems.reduce((acc, item) => acc + (item.amountGross ?? 0), 0);
+  },
+
   getCostTotalGross(cost: Cost): number {
     if (!cost || !cost.costItems) return 0;
     return cost.costItems.reduce((acc, item) => {
