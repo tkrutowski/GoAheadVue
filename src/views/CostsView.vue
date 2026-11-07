@@ -1025,18 +1025,16 @@
 
       <Column field="number" header="Nr kosztu" :sortable="true" sort-field="number">
         <template #body="{ data }">
-          <span class="inline-flex items-center gap-1.5">
-            {{ data.number }}
-            <i
-              v-if="data.ksefNumber?.trim()"
-              class="pi pi-verified shrink-0 ml-2 text-green-600 dark:text-green-400 text-sm"
-              :title="'KSeF: ' + data.ksefNumber"
-              aria-hidden="true"
-            />
-          </span>
+          {{ data.number }}
         </template>
         <template #filter="{ filterModel }">
           <InputText v-model="filterModel.value" type="text" placeholder="Wpisz tutaj..." />
+        </template>
+      </Column>
+
+      <Column field="ksefNumber" header="Nr KSeF" style="min-width: 12rem">
+        <template #body="{ data }">
+          <span class="break-all text-sm">{{ data.ksefNumber?.trim() || '' }}</span>
         </template>
       </Column>
 
