@@ -40,11 +40,11 @@ export const useAuthorizationStore = defineStore('authorization', {
         return false;
       }
     },
-    /** Uprawnienie zapisu (GOAHEAD_WRITE z JWT) — wymagane m.in. przy imporcie faktur z KSeF. */
+    /** Uprawnienie zapisu (GOAHEAD_WRITE lub GOAHEAD_WRITE_ALL z JWT) — wymagane m.in. przy imporcie faktur z KSeF. */
     canWrite(): boolean {
       try {
         const decoded = jwt_decode(this.accessToken);
-        return decoded.authorities.includes('GOAHEAD_WRITE');
+        return decoded.authorities.includes('GOAHEAD_WRITE') || decoded.authorities.includes('GOAHEAD_WRITE_ALL');
       } catch {
         return false;
       }

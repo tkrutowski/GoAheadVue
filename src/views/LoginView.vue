@@ -80,13 +80,11 @@
   );
 
   function goBack(): void {
-    let history: string[] | [] = JSON.parse(localStorage.getItem('navigationHistory') || '[]');
-    let lastAddress = history[history.length - 1];
-    if (lastAddress && (lastAddress === '/error' || lastAddress === '/login')) {
-      history = history.slice(-25);
-      history = history.filter((item) => item !== lastAddress); // Usuń ostatnią odwiedzoną stronę
-      localStorage.setItem('navigationHistory', JSON.stringify(history));
-    }
+    // Po zalogowaniu nie wracamy na stronę logowania ani na strony błędów
+    const skippedPaths = ['/login', '/error', '/error403'];
+    const savedHistory: string[] = JSON.parse(localStorage.getItem('navigationHistory') || '[]');
+    const history = savedHistory.filter((path) => !skippedPaths.includes(path)).slice(-25);
+    localStorage.setItem('navigationHistory', JSON.stringify(history));
 
     if (history.length > 0) router.replace(history[history.length - 1]);
     else router.replace('/');
